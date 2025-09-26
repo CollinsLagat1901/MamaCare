@@ -22,6 +22,7 @@ import {
 import { useSidebar } from './ui/sidebar';
 import { Sheet, SheetContent, SheetTrigger } from './ui/sheet';
 import { SidebarNavContent } from './sidebar-nav';
+import Link from 'next/link';
 
 export function Header() {
   const { isMobile } = useSidebar();
@@ -66,10 +67,17 @@ export function Header() {
           <DropdownMenuContent align="end">
             <DropdownMenuLabel>My Account</DropdownMenuLabel>
             <DropdownMenuSeparator />
-            <DropdownMenuItem><User className="mr-2 h-4 w-4" />Profile</DropdownMenuItem>
-            <DropdownMenuItem><Settings className="mr-2 h-4 w-4" />Settings</DropdownMenuItem>
+            <DropdownMenuItem asChild>
+              <Link href="/profile"><User className="mr-2 h-4 w-4" />Profile</Link>
+            </DropdownMenuItem>
+            <DropdownMenuItem asChild>
+              <Link href="/settings"><Settings className="mr-2 h-4 w-4" />Settings</Link>
+            </DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem><LogOut className="mr-2 h-4 w-4" />Log out</DropdownMenuItem>
+            <DropdownMenuItem>
+              <LogOut className="mr-2 h-4 w-4" />
+              Log out
+            </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>

@@ -20,6 +20,7 @@ import {
   Settings,
   LogOut,
   UserPlus,
+  User,
 } from 'lucide-react';
 
 const menuItems = [
@@ -50,6 +51,19 @@ const menuItems = [
   },
 ];
 
+const bottomMenuItems = [
+  {
+    href: '/profile',
+    label: 'Profile',
+    icon: User,
+  },
+  {
+    href: '/settings',
+    label: 'Settings',
+    icon: Settings,
+  },
+];
+
 export function SidebarNavContent() {
   const pathname = usePathname();
 
@@ -64,7 +78,7 @@ export function SidebarNavContent() {
             <SidebarMenuItem key={item.href}>
               <SidebarMenuButton
                 asChild
-                isActive={pathname === item.href}
+                isActive={pathname.startsWith(item.href)}
                 tooltip={{
                   children: item.label,
                 }}
@@ -80,14 +94,22 @@ export function SidebarNavContent() {
       </SidebarContent>
       <SidebarFooter>
         <SidebarMenu>
-          <SidebarMenuItem>
-             <SidebarMenuButton asChild tooltip={{ children: "Settings" }}>
-                <Link href="#">
-                  <Settings />
-                  <span>Settings</span>
-                </Link>
-              </SidebarMenuButton>
-          </SidebarMenuItem>
+          {bottomMenuItems.map((item) => (
+             <SidebarMenuItem key={item.href}>
+             <SidebarMenuButton
+               asChild
+               isActive={pathname.startsWith(item.href)}
+               tooltip={{
+                 children: item.label,
+               }}
+             >
+               <Link href={item.href}>
+                 <item.icon />
+                 <span>{item.label}</span>
+               </Link>
+             </SidebarMenuButton>
+           </SidebarMenuItem>
+          ))}
            <SidebarMenuItem>
              <SidebarMenuButton asChild tooltip={{ children: "Logout" }}>
                 <Link href="#">
