@@ -23,6 +23,7 @@ import {
   AlertCircle,
   ArrowUpRight,
   CheckCircle,
+  Lightbulb,
   Users,
 } from 'lucide-react';
 import { format } from 'date-fns';
@@ -67,7 +68,7 @@ export default function DashboardPage() {
             </p>
           </CardContent>
         </Card>
-        <Card className="md:col-span-2 xl:col-span-1">
+        <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">
               Outreach Activity
@@ -79,6 +80,17 @@ export default function DashboardPage() {
             <p className="text-xs text-muted-foreground">
               of scheduled visits completed this week
             </p>
+          </CardContent>
+        </Card>
+        <Card className="xl:col-span-3 bg-accent border-primary/50">
+           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium flex items-center gap-2">
+              <Lightbulb className="h-4 w-4 text-primary" />
+              AI Action of the Day
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p className="text-lg font-medium">Remember to drink at least 2 liters of water today to stay hydrated.</p>
           </CardContent>
         </Card>
       </div>
