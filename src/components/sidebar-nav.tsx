@@ -58,20 +58,18 @@ export function SidebarNavContent() {
         <SidebarMenu>
           {menuItems.map((item) => (
             <SidebarMenuItem key={item.href}>
-              <Link href={item.href} legacyBehavior passHref>
-                <SidebarMenuButton
-                  asChild
-                  isActive={pathname === item.href}
-                  tooltip={{
-                    children: item.label,
-                  }}
-                >
-                  <a>
-                    <item.icon />
-                    <span>{item.label}</span>
-                  </a>
-                </SidebarMenuButton>
-              </Link>
+              <SidebarMenuButton
+                asChild
+                isActive={pathname === item.href}
+                tooltip={{
+                  children: item.label,
+                }}
+              >
+                <Link href={item.href}>
+                  <item.icon />
+                  <span>{item.label}</span>
+                </Link>
+              </SidebarMenuButton>
             </SidebarMenuItem>
           ))}
         </SidebarMenu>
@@ -79,24 +77,20 @@ export function SidebarNavContent() {
       <SidebarFooter>
         <SidebarMenu>
           <SidebarMenuItem>
-             <Link href="#" legacyBehavior passHref>
-                <SidebarMenuButton asChild tooltip={{ children: "Settings" }}>
-                  <a>
-                    <Settings />
-                    <span>Settings</span>
-                  </a>
-                </SidebarMenuButton>
-              </Link>
+             <SidebarMenuButton asChild tooltip={{ children: "Settings" }}>
+                <Link href="#">
+                  <Settings />
+                  <span>Settings</span>
+                </Link>
+              </SidebarMenuButton>
           </SidebarMenuItem>
            <SidebarMenuItem>
-             <Link href="#" legacyBehavior passHref>
-                <SidebarMenuButton asChild tooltip={{ children: "Logout" }}>
-                  <a>
-                    <LogOut />
-                    <span>Logout</span>
-                  </a>
-                </SidebarMenuButton>
-              </Link>
+             <SidebarMenuButton asChild tooltip={{ children: "Logout" }}>
+                <Link href="#">
+                  <LogOut />
+                  <span>Logout</span>
+                </Link>
+              </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarFooter>
