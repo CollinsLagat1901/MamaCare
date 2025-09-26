@@ -19,15 +19,19 @@ import {
   Map,
   Settings,
   LogOut,
+  UserPlus,
 } from 'lucide-react';
-import { cn } from '@/lib/utils';
-import { Button } from './ui/button';
 
 const menuItems = [
   {
     href: '/dashboard',
     label: 'Dashboard',
     icon: LayoutDashboard,
+  },
+  {
+    href: '/registration',
+    label: 'Registration',
+    icon: UserPlus,
   },
   {
     href: '/messages',
