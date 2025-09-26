@@ -21,6 +21,7 @@ import {
   LogOut,
   UserPlus,
   User,
+  Bot,
 } from 'lucide-react';
 
 const menuItems = [
@@ -33,6 +34,11 @@ const menuItems = [
     href: '/registration',
     label: 'Registration',
     icon: UserPlus,
+  },
+  {
+    href: '/chatbot',
+    label: 'MamaBot',
+    icon: Bot,
   },
   {
     href: '/messages',
