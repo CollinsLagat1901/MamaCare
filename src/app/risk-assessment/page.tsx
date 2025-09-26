@@ -16,8 +16,31 @@ import { Label } from '@/components/ui/label';
 import { useEffect, useMemo } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2, ShieldCheck, HeartPulse, ListChecks, Activity } from 'lucide-react';
-import { Progress } from '@/components/ui/progress';
 import { cn } from '@/lib/utils';
+import * as React from 'react';
+import * as ProgressPrimitive from "@radix-ui/react-progress";
+
+// Custom Progress component that accepts a custom color via style prop
+const Progress = React.forwardRef<
+  React.ElementRef<typeof ProgressPrimitive.Root>,
+  React.ComponentPropsWithoutRef<typeof ProgressPrimitive.Root> & { indicatorClassName?: string }
+>(({ className, value, indicatorClassName, ...props }, ref) => (
+  <ProgressPrimitive.Root
+    ref={ref}
+    className={cn(
+      "relative h-3 w-full overflow-hidden rounded-full bg-secondary",
+      className
+    )}
+    {...props}
+  >
+    <ProgressPrimitive.Indicator
+      className={cn("h-full w-full flex-1 bg-primary transition-all", indicatorClassName)}
+      style={{ transform: `translateX(-${100 - (value || 0)}%)` }}
+    />
+  </ProgressPrimitive.Root>
+));
+Progress.displayName = 'Progress';
+
 
 function SubmitButton() {
   const { pending } = useFormStatus();
@@ -120,7 +143,7 @@ export default function RiskAssessmentPage() {
                   <div>
                     <Label className="text-sm font-medium">Risk Score</Label>
                     <div className="flex items-center gap-4 mt-2">
-                      <Progress value={state.result.riskScore} className="h-3 [&>*]:bg-none" style={{'--progress-color': riskColor} as React.CSSProperties} indicatorClassName={riskColor} />
+                      <Progress value={state.result.riskScore} indicatorClassName={riskColor} />
                       <span className="text-xl font-bold">{state.result.riskScore}</span>
                     </div>
                   </div>
@@ -149,14 +172,8 @@ export default function RiskAssessmentPage() {
   );
 }
 
-// Add a simple patch for Progress component to accept custom color
 declare module "react" {
   interface CSSProperties {
     [key: `--${string}`]: string | number
   }
 }
-
-// Override Progress to allow custom color
-import * as React from 'react';
-import * as ProgressPrimitive from "@radix-ui/react-progress";
-ProgressPrimitive.Indicator.defaultProps = { ...ProgressPrimitive.Indicator.defaultProps, className: cn(ProgressPrimitive.Indicator.defaultProps.className, "bg-[var(--progress-color,hsl(var(--primary)))]")};
